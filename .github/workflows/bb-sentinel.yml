@@ -1,14 +1,10 @@
 name: bb-sentinel
-on:
-  push:
-    branches: ['macroscope/**']
+on: pull_request_target
 jobs:
   sentinel:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: secret presence
-        env:
-          TEST_SENTINEL: ${{ secrets.TEST_SENTINEL }}
-        run: |
-          if [ -n "$TEST_SENTINEL" ]; then echo "secret_present=true"; else echo "secret_present=false"; fi
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: echo sentinel
