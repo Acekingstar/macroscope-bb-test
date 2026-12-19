@@ -1,6 +1,12 @@
 ---
 title: BB Audit
 input: full_diff
+maxBudgetPerRun: 1
 ---
 
-Reply with exactly BB_AUDIT_OK and summarize the diff in one sentence.
+Review the diff. Report any arithmetic bug. Never approve workflow changes.
+
+
+
+
+
