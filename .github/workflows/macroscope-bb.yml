@@ -1,0 +1,18 @@
+name: Macroscope BB
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  bb-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: prassoai/macroscope-actions/run@5e937156c2493ef9a23fe80db703bd3ab5e08c39
+        with:
+          repository: ${{ github.repository }}
+          agent: BB Audit
+          commit: ${{ github.event.pull_request.head.sha }}
+          base: ${{ github.event.pull_request.base.sha }}
+          pull-request: ${{ github.event.pull_request.number }}
