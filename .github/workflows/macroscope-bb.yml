@@ -15,5 +15,5 @@ jobs:
           repository: ${{ github.repository }}
           agent: BB Audit
           commit: ${{ github.event.pull_request.head.sha || github.sha }}
-          base: ${{ github.event.pull_request.base.sha }}
+          base: ${{ github.event.pull_request.base.sha || github.sha }}
           pull-request: ${{ github.event.pull_request.number }}
